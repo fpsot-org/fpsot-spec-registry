@@ -27,6 +27,10 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - REG-035, holder declarations: a filing of the `holder-declaration` category records a fact that a party of an entitlement declares about it, such as works started or works completed. It names the entitlement in the new slot `Filing.declaredFor`, comes from a party that the entitlement names under `own-behalf` or `representation`, takes effect at the declared instant, opens, ends and restates no row, and no lifecycle transition names its type. The event schema `org.fpsot.registry.filing.recorded` accepts the new category.
 - The example `examples/holder-declaration/` of a works-started declaration on a synthetic building permit, its checks in `examples/check-examples.py`, and seven test cases: a declaration without its entitlement, with changes, from a party that the entitlement does not name, under a statutory power, named by a lifecycle transition, a declaration type that may end a row, and `declaredFor` on a change filing.
 
+### Fixed
+
+- The French retention page links Justice Laws through its canonical host, like the English page, so the link checker skips it as it does the others.
+
 ## [0.1.0] - 2026-11-18
 
 ### Added

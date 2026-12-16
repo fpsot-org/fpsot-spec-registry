@@ -11,7 +11,7 @@ Le registraire des entreprises du Québec détruit la copie de la pièce d’ide
 La destruction n’est pas une hypothèse non plus.
 En 2012, le Parlement a adopté la link:https://laws-lois.justice.gc.ca/fra/loisAnnuelles/2012_6/[Loi sur l’abolition du registre des armes d’épaule], L.C. 2012, ch. 6.
 Elle a ordonné de détruire les données de ce registre fédéral.
-La link:https://www.laws-lois.justice.gc.ca/fra/lois/F-11.6/rpdc.html[Loi sur les armes à feu] lie maintenant cette destruction à une copie pour le Québec, _à vérifier_.
+La link:https://laws-lois.justice.gc.ca/fra/lois/F-11.6/rpdc.html[Loi sur les armes à feu] lie maintenant cette destruction à une copie pour le Québec, _à vérifier_.
 
 Une règle générale d’interdiction de suppression y serait illégale.
 Une suppression silencieuse briserait la chaîne et la piste d’audit.
@@ -101,7 +101,7 @@ La consignation de cette copie montre ce qui a quitté le registre avant que le 
 === Références informatives
 
 * link:https://laws-lois.justice.gc.ca/fra/loisAnnuelles/2012_6/[Loi sur l’abolition du registre des armes d’épaule, L.C. 2012, ch. 6], site Web de la législation (Justice), lois annuelles. link:https://web.archive.org/web/20260417091848/https://laws-lois.justice.gc.ca/fra/loisAnnuelles/2012_6/[Copie archivée]
-* link:https://www.laws-lois.justice.gc.ca/fra/lois/F-11.6/rpdc.html[Loi sur les armes à feu, dispositions connexes], site Web de la législation (Justice), lu en partie seulement. link:https://web.archive.org/web/20251113064859/https://laws-lois.justice.gc.ca/fra/lois/F-11.6/rpdc.html[Copie archivée]
+* link:https://laws-lois.justice.gc.ca/fra/lois/F-11.6/rpdc.html[Loi sur les armes à feu, dispositions connexes], site Web de la législation (Justice), lu en partie seulement. link:https://web.archive.org/web/20251113064859/https://laws-lois.justice.gc.ca/fra/lois/F-11.6/rpdc.html[Copie archivée]
 
 == Historique du document
 
