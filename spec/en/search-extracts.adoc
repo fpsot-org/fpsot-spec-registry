@@ -19,6 +19,10 @@ Each mode MUST give its keys, its matching rule and the views that may use it.
 A mode that the law opens on a date MUST give that date, under REG-014.
 A register MUST NOT offer a search that its profile does not declare.
 
+The {abbr-fpsot-first} integrations specification shows how to publish the public view of a register as an open dataset.
+INT-093 sets that mapping on its link:https://fpsot.org/integrations/open-data/[open data page].
+That page is informative here, and adds no duty to this rule.
+
 [[REG-081]]
 *REG-081.* The matching rule of a mode MUST be `exact`, `normalized` or `similar`.
 A `normalized` mode MUST compare search keys under the normalization steps of the scheme, under REG-051.
@@ -104,5 +108,6 @@ BODS splits statements from records, which mirrors the split between filings and
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Points to the integrations description of an open dataset (REG-080).
 |0.1.0 |2026-11-18 |First version.
 |===

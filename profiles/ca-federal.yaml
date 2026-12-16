@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Community-Spec-1.0
 # Jurisdiction profile of the FPSOT registry specification (REG-010 to REG-016), in the form of
-# the class Profile of model/registry.yaml. Released apart from the core rules (REG-014).
+# the class RegistryProfile of model/registry.yaml. Released apart from the core rules (REG-014).
 # Federal registers of Canada. This release declares one register: pleasure craft licenses under
 # the Small Vessel Regulations, as SOR/2025-272 amends them. The amending text and its regulatory
 # impact analysis statement were read at the source. The consolidated regulations, the Privacy Act

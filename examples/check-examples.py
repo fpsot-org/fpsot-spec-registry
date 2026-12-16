@@ -18,7 +18,8 @@ It runs three kinds of checks, and reports every failure with the rule it breaks
   nothing in public, filing types come from the pack catalog, statuses from the pack
   lists, authority and parties resolve, terms and deadlines follow the profile,
   identifiers carry their normalized search key, owner groups hold the whole asset,
-  views show only what their visibility class allows, and events hold no personal value.
+  views show only what their visibility class allows, events hold no personal value, and a
+  holder declaration names its entitlement, comes from a party of it and changes no row.
 - Chain and log: the light chain verifies, with each destroyed filing replaced by its
   tombstone; the leaves of the log series of the register map one-to-one, in order, onto the
   chain entries; each checkpoint matches its leaves; and the head of the chain is the last leaf
@@ -243,6 +244,39 @@ def strip_history(row):
     return {k: v for k, v in row.items() if k not in HISTORY}
 
 
+def check_declaration_types(types, transitions, where):
+    """A holder declaration type opens and ends no row, and no lifecycle transition names it (REG-035)."""
+    for t in types.values():
+        if t["category"] == "holder-declaration" and (t.get("mayOpen") or t.get("mayEnd") or t.get("transferCauses")):
+            fail(where, f"holder declaration type {t['code']} may open or end no row", "REG-035")
+    for tr in transitions:
+        t = types.get(tr.get("filingType"))
+        if t and t["category"] == "holder-declaration":
+            fail(where, f"transition {tr['from']} to {tr['to']} names holder declaration {t['code']}, which changes "
+                 "no state", "REG-035")
+
+
+def check_holder_declaration(f, where, entitlement):
+    """A holder declaration names its entitlement, comes from a party of it and changes no row (REG-035).
+
+    entitlement is the version of the entitlement that declaredFor names, as of the declared instant,
+    or None when the register holds no such entitlement."""
+    ref = f.get("declaredFor") or {}
+    if ref.get("kind") != "entitlement":
+        fail(where, "a holder declaration names its entitlement in declaredFor", "REG-035")
+        return
+    if entitlement is None:
+        fail(where, f"declaredFor names entitlement {ref.get('entityId')}, which the register does not hold", "REG-035")
+        return
+    if f.get("changes"):
+        fail(where, "a holder declaration opens, ends and restates no row", "REG-035")
+    if (f.get("authority") or {}).get("kind") not in ("own-behalf", "representation"):
+        fail(where, "a holder declaration rests on own-behalf or representation", "REG-035")
+    if f.get("onBehalfOfPartyId") not in {p["partyId"] for p in entitlement.get("parties") or []}:
+        fail(where, f"party {f.get('onBehalfOfPartyId')} is not a party of entitlement {ref.get('entityId')}",
+             "REG-035")
+
+
 def replay(filings, tombstones, valid_at, recorded_at, pack, tz):
     """Rebuilds derived state as of valid_at, as recorded at recorded_at (REG-040, REG-042).
 
@@ -444,13 +478,15 @@ def main():
                     fail(where, f"transition to {t['to']} by a filing must reach an act-driven state", "REG-045")
                 if "scheduledEvent" in t and t["to"] not in ec["timeStates"]:
                     fail(where, f"transition to {t['to']} by a scheduled event must reach a time-driven state", "REG-045")
+        check_declaration_types(types, [t for ec in doc.get("entitlementClasses") or [] for t in ec["transitions"]],
+                                where)
     model.polymorphic["Asset"] = lambda o: asset_class.get(o.get("assetKind"))
 
     # Profiles (REG-010 to REG-016).
     profiles = {}
     for p in sorted(glob.glob(os.path.join(root, "profiles", "*.yaml"))):
         doc = load(p)
-        model.check(doc, "Profile", rel(p))
+        model.check(doc, "RegistryProfile", rel(p))
         if os.path.basename(p) != doc.get("code", "") + ".yaml":
             fail(rel(p), "the file name must be the code of the profile", "REG-013")
         profiles[doc.get("code")] = (rel(p), doc)
@@ -601,6 +637,16 @@ def main():
                 fail(where, "the legal hold check must come before completion", "REG-093")
         elif "destroys" in f:
             fail(where, "only a destruction filing destroys filings", "REG-093")
+        if cat == "holder-declaration":
+            ref = f.get("declaredFor") or {}
+            rows = [(x["effectiveAt"], row) for x in filings.values()
+                    if x.get("processingStatus") == "completed" and x.get("category") in ("change", "correction")
+                    and x["effectiveAt"] <= f["effectiveAt"]
+                    for row in ((x.get("changes") or {}).get("opens") or {}).get("entitlements") or []
+                    if row["id"] == ref.get("entityId")]
+            check_holder_declaration(f, where, max(rows, key=lambda r: r[0])[1] if rows else None)
+        elif "declaredFor" in f:
+            fail(where, "only a holder declaration names declaredFor", "REG-035")
         # The catalog of the corrected filing governs the rows of a correction.
         rule_type = t
         if cat == "correction" and f.get("corrects") in all_by_id:
@@ -934,6 +980,35 @@ def main():
             if got != want:
                 fail(where, "data.rows must list the rows that the filing opened and ended", "REG-102")
 
+    # A holder declaration on a synthetic building permit, outside the pleasure craft chain (REG-021, REG-035).
+    hd = os.path.join(root, "examples", "holder-declaration")
+    hd_catalog = load(os.path.join(hd, "catalog.yaml"))
+    hd_where = rel(os.path.join(hd, "catalog.yaml"))
+    hd_types = {}
+    for i, t in enumerate(hd_catalog.get("filingTypes") or []):
+        model.check(t, "FilingTypeDeclaration", hd_where, f"$.filingTypes[{i}]")
+        hd_types[t.get("code")] = t
+    check_declaration_types(hd_types, hd_catalog.get("transitions") or [], hd_where)
+    hd_ent = load(os.path.join(hd, "entitlement.json"))
+    model.check(hd_ent, "Entitlement", rel(os.path.join(hd, "entitlement.json")))
+    hd_filings = sorted(glob.glob(os.path.join(hd, "filings", "*.json")))
+    if not hd_filings:
+        fail(rel(hd), "no holder declaration", "REG-035")
+    for p in hd_filings:
+        f, where = load(p), rel(p)
+        model.check(f, "Filing", where)
+        t = hd_types.get(f.get("filingType"))
+        if t is None:
+            fail(where, f"filing type {f.get('filingType')} is not in the catalog", "REG-021")
+            continue
+        if f.get("category") != t["category"]:
+            fail(where, f"category must be {t['category']}, as the catalog says", "REG-021")
+        if not t["retroactive"] and f["effectiveAt"] < f["submittedAt"]:
+            fail(where, f"filing type {t['code']} takes no effective instant before submission", "REG-023")
+        if f.get("category") == "holder-declaration":
+            same = (f.get("declaredFor") or {}).get("entityId") == hd_ent.get("id")
+            check_holder_declaration(f, where, hd_ent if same else None)
+
     # Features (REG-105, TST-030 to TST-032).
     en_files = sorted(glob.glob(os.path.join(root, "examples", "features", "en", "*.feature")))
     if not en_files:
@@ -971,7 +1046,8 @@ def main():
         sys.exit(1)
     print(f"PASS: filings {len(filings)}, tombstones {len(tombstones)}, chain entries {len(entries)}, "
           f"snapshots {len(snaps_doc.get('snapshots') or [])}, extracts {len(extracts)}, "
-          f"profiles {len(profiles)}, packs {len(packs)}, feature pairs {len(en_files)}")
+          f"profiles {len(profiles)}, packs {len(packs)}, holder declarations {len(hd_filings)}, "
+          f"feature pairs {len(en_files)}")
 
 
 def leaves(v, path="$"):

@@ -1,0 +1,24 @@
+{
+  "id": "019a1b2c-3d4e-7f04-8a04-000000000911",
+  "createdAt": "2027-03-01T15:00:00Z",
+  "updatedAt": "2027-03-01T15:00:00Z",
+  "entitlementClass": "building-permit",
+  "number": {
+    "scheme": "building-permit-number",
+    "value": "EX-2027-0042",
+    "searchKey": "EX20270042"
+  },
+  "validity": {
+    "start": "2027-03-01",
+    "end": "2028-03-01"
+  },
+  "lifecycleState": "issued",
+  "parties": [
+    {
+      "partyId": "019a1b2c-3d4e-7f01-8a01-000000000911",
+      "role": "holder"
+    }
+  ],
+  "createdByFiling": "019a1b2c-3d4e-7f05-8a05-000000000911",
+  "validFrom": "2027-03-01T15:00:00Z"
+}

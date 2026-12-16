@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Community-Spec-1.0
 # Jurisdiction profile of the FPSOT registry specification (REG-010 to REG-016), in the form of
-# the class Profile of model/registry.yaml. Released apart from the core rules (REG-014).
+# the class RegistryProfile of model/registry.yaml. Released apart from the core rules (REG-014).
 # Québec registers. This release declares two registers whose packs are planned, not published:
 # the enterprise register, to show conditional visibility and opposability apart from visibility,
 # and the road vehicle register, to show rights that live in another register. LégisQuébec

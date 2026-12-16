@@ -2,7 +2,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # Tests examples/check-examples.py: the repository passes, and each broken copy fails
 # for the reason that its case names. Each case copies the files that the check reads,
-# breaks one rule, and expects the check to report that rule.
+# breaks one rule, and expects the check to report that rule. When linkml-validate is on the
+# PATH, the profiles, the pack and the example files are also validated against the LinkML model.
+#
+# FPSOT_EXAMPLE_TOOLS=required, which the action setup-example-tools of fpsot-org/GitHub-Actions
+# sets in CI, makes a missing LinkML, rdflib or pyshacl fail the run. Without it, as on a
+# workstation, the steps that need a missing tool are skipped with a note.
 set -uo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 check="$here/examples/check-examples.py"
@@ -10,8 +15,41 @@ fail=0
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+missing=""
+command -v linkml-validate >/dev/null 2>&1 || missing="$missing linkml-validate"
+python3 -c 'import rdflib' >/dev/null 2>&1 || missing="$missing rdflib"
+python3 -c 'import pyshacl' >/dev/null 2>&1 || missing="$missing pyshacl"
+if [ -n "$missing" ] && [ "${FPSOT_EXAMPLE_TOOLS:-}" = required ]; then
+  echo "FAIL: FPSOT_EXAMPLE_TOOLS=required, but these tools are missing:$missing"
+  echo "Install them with the action setup-example-tools of fpsot-org/GitHub-Actions, or unset the variable."
+  exit 1
+fi
+
 if ! python3 -I "$check" "$here"; then
   echo "FAIL: the repository itself does not pass"; fail=1
+fi
+
+# LinkML validation against the model and the pack schema. The views of examples/ca-qc show a
+# register whose pack is planned, so their records have no class yet; the check reads them.
+if command -v linkml-validate >/dev/null 2>&1; then
+  lfail=0
+  lv() {
+    local out
+    if ! out=$(linkml-validate -s "$here/model/pleasure-craft.yaml" -C "$1" "$2" 2>&1); then
+      echo "FAIL: linkml-validate $1 ${2#"$here"/}:"; echo "$out" | head -5; lfail=1
+    fi
+  }
+  for f in "$here"/profiles/*.yaml; do lv RegistryProfile "$f"; done
+  for f in "$here"/packs/*.yaml; do lv DomainPack "$f"; done
+  for f in "$here"/examples/pleasure-craft/filings/*.json "$here"/examples/holder-declaration/filings/*.json; do
+    lv Filing "$f"
+  done
+  for f in chain log snapshots views; do lv RegistryContainer "$here/examples/pleasure-craft/$f.json"; done
+  lv PartyContainer "$here/examples/pleasure-craft/parties.json"
+  lv Entitlement "$here/examples/holder-declaration/entitlement.json"
+  if [ $lfail -eq 0 ]; then echo "ok: linkml-validate accepts the profiles, the pack and the examples"; else fail=1; fi
+else
+  echo "note: linkml-validate is not installed, so only the structural check runs"
 fi
 
 # case_fails NAME EXPECTED-REGEX PYTHON: the script runs in a copy of the repository.
@@ -36,6 +74,7 @@ def mth(l):
     return hashlib.sha256(b'\\x01' + mth(l[:k]) + mth(l[k:])).digest()
 E1, E2 = D + 'events/filing-recorded.json', D + 'events/state-changed.json'
 CF, PK = 'profiles/ca-federal.yaml', 'packs/pleasure-craft.yaml'
+HD, HC = 'examples/holder-declaration/filings/works-started.json', 'examples/holder-declaration/catalog.yaml'
 $script") || { echo "FAIL: case $name: the setup script failed"; fail=1; return; }
   if out=$(python3 -I "$check" "$dir" 2>&1); then
     echo "FAIL: case $name passed but should fail"; fail=1
@@ -83,6 +122,22 @@ case_fails status-not-in-pack 'the payment and review statuses come from the lis
   'd = rj(F6); d["paymentStatus"] = "waived"; wj(F6, d)'
 case_fails evidence-without-retention 'names no retention class of the profile for its type \(REG-090\)' \
   'd = rj(F2); d["evidence"][0]["retentionClass"] = "forever"; wj(F2, d)'
+
+# Holder declarations (REG-035).
+case_fails declaration-without-entitlement 'a holder declaration names its entitlement in declaredFor \(REG-035\)' \
+  'd = rj(HD); del d["declaredFor"]; wj(HD, d)'
+case_fails declaration-with-changes 'a holder declaration opens, ends and restates no row \(REG-035\)' \
+  'd = rj(HD); d["changes"] = {"ends": [d["declaredFor"]]}; wj(HD, d)'
+case_fails declaration-by-other-party 'is not a party of entitlement .* \(REG-035\)' \
+  'd = rj(HD); d["onBehalfOfPartyId"] = "019a1b2c-3d4e-7f01-8a01-000000000999"; wj(HD, d)'
+case_fails declaration-by-order 'a holder declaration rests on own-behalf or representation \(REG-035\)' \
+  'd = rj(HD); d["authority"] = {"kind": "statutory-power", "legalSource": {"uri": "https://example.org/by-law/1"}}; wj(HD, d)'
+case_fails declaration-in-lifecycle 'names holder declaration works-started, which changes no state \(REG-035\)' \
+  'd = ry(HC); d["transitions"] = [{"from": "issued", "to": "issued", "filingType": "works-started"}]; wy(HC, d)'
+case_fails declaration-type-opens-rows 'holder declaration type works-completed may open or end no row \(REG-035\)' \
+  'd = ry(HC); d["filingTypes"][2]["mayEnd"] = ["entitlement"]; wy(HC, d)'
+case_fails declared-for-on-a-change 'only a holder declaration names declaredFor \(REG-035\)' \
+  'd = rj(F6); d["declaredFor"] = {"kind": "entitlement", "entityId": d["changes"]["ends"][0]["entityId"]}; wj(F6, d)'
 
 # The log series of the register (REG-031, REG-032).
 case_fails tail-filing-rewritten 'chain entry 6 has no leaf in the log series of the register \(REG-032\)' \

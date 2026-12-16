@@ -229,4 +229,9 @@ The French forms marked "to confirm" have no record that the writer could check 
     en: {full: "log series", definition: "The log that holds the commitments of the filings of one register and nothing else, cut into yearly shards."}
     fr: {full: "série de journal", definition: "Journal qui contient les condensés salés des déclarations d’un seul registre et rien d’autre, divisé en tranches annuelles."}
     source: {name: "FPSOT registry specification, REG-031, after LOG-032 and LOG-035; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-registry", checked: "2026-11-18"}
+  - id: holder-declaration
+    kind: term
+    en: {full: "holder declaration", definition: "A filing in which a party of an entitlement declares a fact about it, such as the start of works, and which changes no row."}
+    fr: {full: "déclaration du titulaire", definition: "Déclaration dans laquelle une partie d’un droit déclare un fait à son sujet, comme le début des travaux, et qui ne change aucune ligne."}
+    source: {name: "FPSOT registry specification, REG-035; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-registry", checked: "2026-12-15"}
 ```

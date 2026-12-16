@@ -28,11 +28,12 @@ Nobody can then say who changed what, when and under which power.
 [[REG-021]]
 *REG-021.* Each filing MUST be a record of the class `Filing` of `model/registry.yaml`.
 Its filing type MUST come from the catalog of the domain pack of its register.
-Each filing type MUST belong to one of three categories, which tell the replay how to apply it.
+Each filing type MUST belong to one of four categories, which tell the replay how to apply it.
 
 * `change` opens and ends rows of derived state.
 * `correction` replaces an earlier filing, under REG-027.
 * `destruction` destroys the content of earlier filings, under REG-093, and changes no row.
+* `holder-declaration` records a fact that a party of an entitlement declares about it, under REG-035, and changes no row.
 
 The catalog of the pleasure craft pack has eight types.
 Issue, transfer, renewal, change of particulars and cancellation are of the `change` category.
@@ -214,6 +215,23 @@ A correction that fixes an issue can change a value that a later transfer carrie
 Without the restatement, the replay would have to run the rules again to carry the new value forward.
 In the fixture, each correction that fixes the issue restates the license version that the transfer opened.
 
+== Holder declarations
+
+[[REG-035]]
+*REG-035.* A holder declaration records a fact that a party of an entitlement declares, such as the start of works.
+It MUST name that entitlement in `declaredFor`.
+Its `onBehalfOfPartyId` MUST be a party of the entitlement, with the authority `own-behalf` or `representation` of REG-025.
+Its effective instant MUST be the instant that the party declares, under REG-023.
+It MUST NOT open, end or restate a row, and a lifecycle transition MUST NOT name its type.
+A domain pack MAY declare such types, each with a code that names the declared fact.
+
+A declaration states a fact and grants nothing.
+Another rule may read it, such as a clock that runs from the declared start of works.
+The permits specification declares works started and works completed this way.
+The check refuses a holder declaration without `declaredFor` or with changes.
+It also refuses one from a party that the entitlement does not name.
+The folder `examples/holder-declaration/` shows a works-started declaration on a synthetic building permit.
+
 == References
 
 === Informative
@@ -226,5 +244,6 @@ In the fixture, each correction that fixes the issue restates the license versio
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Adds the holder declaration category (REG-021, REG-035).
 |0.1.0 |2026-11-18 |First version.
 |===

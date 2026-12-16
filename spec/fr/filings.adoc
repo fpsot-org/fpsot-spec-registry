@@ -29,11 +29,12 @@ Personne ne peut alors dire qui a changé quoi, quand et en vertu de quel pouvoi
 [[REG-021]]
 *REG-021.* Chaque déclaration DOIT être un enregistrement de la classe `Filing` de `model/registry.yaml`.
 Son type DOIT venir du catalogue du module de domaine de son registre.
-Chaque type de déclaration DOIT appartenir à l’une de trois catégories, qui disent au rejeu comment l’appliquer.
+Chaque type de déclaration DOIT appartenir à l’une de quatre catégories, qui disent au rejeu comment l’appliquer.
 
 * `change` ouvre et ferme des lignes de l’état dérivé.
 * `correction` remplace une déclaration antérieure, selon REG-027.
 * `destruction` détruit le contenu de déclarations antérieures, selon REG-093, et ne change aucune ligne.
+* `holder-declaration` consigne un fait qu’une partie d’un droit déclare à son sujet, selon REG-035, et ne change aucune ligne.
 
 Le catalogue du module des embarcations de plaisance compte huit types.
 La délivrance, le transfert, le renouvellement, le changement de renseignements et l’annulation sont de la catégorie `change`.
@@ -221,6 +222,23 @@ Une correction qui rectifie une délivrance peut changer une valeur qu’un tran
 Sans le réénoncé, le rejeu devrait exécuter de nouveau les règles pour reporter la nouvelle valeur.
 Dans le jeu d’essai, chaque correction de la délivrance réénonce la version du permis qu’a ouverte le transfert.
 
+== Déclarations du titulaire
+
+[[REG-035]]
+*REG-035.* Une déclaration du titulaire consigne un fait qu’une partie d’un droit déclare, comme le début des travaux.
+Elle DOIT nommer ce droit dans `declaredFor`.
+Son `onBehalfOfPartyId` DOIT être une partie du droit, avec le pouvoir `own-behalf` ou `representation` de REG-025.
+Son instant d’effet DOIT être l’instant que la partie déclare, selon REG-023.
+Elle NE DOIT PAS ouvrir, fermer ni réénoncer de ligne, et une transition NE DOIT PAS nommer son type.
+Un module de domaine PEUT déclarer de tels types, chacun avec un code qui nomme le fait déclaré.
+
+Une déclaration énonce un fait et n’accorde rien.
+Une autre règle peut la lire, comme un décompte qui court à partir du début des travaux déclaré.
+La spécification sur les permis déclare ainsi le début et l’achèvement des travaux.
+Le contrôle refuse une déclaration du titulaire sans `declaredFor` ou avec des changements.
+Il refuse aussi une déclaration qui vient d’une partie que le droit ne nomme pas.
+Le dossier `examples/holder-declaration/` montre une déclaration de début des travaux sur un permis de construire fictif.
+
 == Références
 
 === Références informatives
@@ -233,5 +251,6 @@ Dans le jeu d’essai, chaque correction de la délivrance réénonce la version
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |Ajoute la catégorie des déclarations du titulaire (REG-021, REG-035).
 |0.1.0 |2026-11-18 |Première version.
 |===

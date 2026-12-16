@@ -1,0 +1,25 @@
+{
+  "id": "019a1b2c-3d4e-7f05-8a05-000000000912",
+  "createdAt": "2027-04-12T13:00:00Z",
+  "updatedAt": "2027-04-12T13:05:00Z",
+  "registerCode": "building-permits",
+  "filingType": "works-started",
+  "category": "holder-declaration",
+  "sequence": 2,
+  "submittedAt": "2027-04-12T13:00:00Z",
+  "effectiveAt": "2027-04-05T12:00:00Z",
+  "completedAt": "2027-04-12T13:05:00Z",
+  "processingStatus": "completed",
+  "paymentStatus": "not-required",
+  "reviewStatus": "not-required",
+  "actorId": "acct-7c21d4",
+  "onBehalfOfPartyId": "019a1b2c-3d4e-7f01-8a01-000000000911",
+  "authority": {
+    "kind": "own-behalf"
+  },
+  "declaredFor": {
+    "kind": "entitlement",
+    "entityId": "019a1b2c-3d4e-7f04-8a04-000000000911"
+  },
+  "previousCommitment": "3b5e0c1f6a7d9e2b4c8f0a1d3e5b7c9f2a4d6e8b0c1f3a5d7e9b2c4f6a8d0e1b"
+}

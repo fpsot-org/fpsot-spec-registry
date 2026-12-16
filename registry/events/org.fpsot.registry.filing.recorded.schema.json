@@ -37,7 +37,8 @@
       "enum": [
         "change",
         "correction",
-        "destruction"
+        "destruction",
+        "holder-declaration"
       ],
       "description": "The category of the filing type (REG-021)."
     },

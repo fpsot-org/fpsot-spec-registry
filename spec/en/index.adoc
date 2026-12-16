@@ -50,7 +50,7 @@ A party can claim more than one.
 |===
 |Class |Who claims it |Rules
 |`core` |A core engine, which keeps filings and derives state for any domain |The rules of every page, except those that bind a pack, a profile or an operator only
-|`pack` |The author of a domain pack, such as pleasure craft or drones |REG-021, REG-045, REG-050 to REG-052, REG-058, REG-100, REG-101 and REG-105
+|`pack` |The author of a domain pack, such as pleasure craft or drones |REG-021, REG-035, REG-045, REG-050 to REG-052, REG-058, REG-100, REG-101 and REG-105
 |`profile` |The author of a jurisdiction profile |REG-010 to REG-016, REG-033, REG-046, REG-053, REG-058, REG-060, REG-070 to REG-074, REG-080, REG-085 and REG-090
 |`publication` |A register operator, which runs a register and serves its views and extracts |REG-012, REG-031, REG-074 to REG-077, REG-082 to REG-086 and REG-093 to REG-096
 |===
@@ -83,7 +83,7 @@ It MUST NOT define its own.
 |Part |Owner and rules
 |Party, person, organization, party roles and relationships, extensions |Data models: DMO-040 to DMO-047, DMO-053 to DMO-057
 |Who acted for whom, and the check of each request |Identity: IAM-050, IAM-061 to IAM-064, IAM-091
-|Identifiers, instants, dates, intervals, money, geometry |Data types: DAT-010, DAT-014, DAT-023, DAT-050, DAT-060 to DAT-066, DAT-081
+|Identifiers, instants, dates, intervals, money, geometry, and the shared definitions of the models |Data types: DAT-010, DAT-014, DAT-023, DAT-050, DAT-060 to DAT-066, DAT-081, DAT-090 to DAT-098
 |Eligibility, fees, exemptions and penalties as decisions |Decisions: DEC-030 to DEC-047
 |Code lists, such as filing types and reason codes |Vocabularies: VOC-001 to VOC-065
 |Seals, time stamps, the transparency log, proofs, destruction of sealed records |Signed records: LOG-002, LOG-010 to LOG-031, LOG-081
@@ -207,5 +207,6 @@ They cite these versions.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Takes the shared definitions of the models from the data types specification, and adds REG-035 to the `pack` class.
 |0.1.0 |2026-11-18 |First version.
 |===

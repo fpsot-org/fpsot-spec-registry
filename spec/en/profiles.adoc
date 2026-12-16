@@ -62,7 +62,7 @@ A regime as data lets one engine serve all three.
 == Profile files
 
 [[REG-013]]
-*REG-013.* Each profile MUST be a file of the class `Profile` of `model/registry.yaml`, in the folder `profiles/`.
+*REG-013.* Each profile MUST be a file of the class `RegistryProfile` of `model/registry.yaml`, in the folder `profiles/`.
 Each profile MUST list its sources.
 For each source, it MUST state whether the research read it, or mark it `to-be-verified`.
 Each parameter of a profile MUST cite one of those sources.
@@ -139,5 +139,6 @@ A silent default would turn a gap in a profile into a legal choice that nobody m
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Renames the profile class `RegistryProfile` (REG-013).
 |0.1.0 |2026-11-18 |First version.
 |===

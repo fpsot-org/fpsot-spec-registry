@@ -26,7 +26,7 @@ Other specs own the party (DMO), representation and authorization (IAM), data ty
 - Declare each register in a profile: legal instruments, legal effect, publicity regime, pack, seal profile, time zone; no declaration, no filing (REG-010).
 - Legal effect is `administrative-identification`, `notice-opposability` or `title`, with a source; a profile of this release must not declare `title` (REG-011).
 - Publicity regime is `public`, `public-with-exceptions`, `gated` or `closed`; a closed register makes no field public and opens no search to the public; its public view shows no field, gives a reason for each omission, and neither confirms nor denies that a record exists (REG-012).
-- Profiles are `Profile` files with sources marked `read` or `to-be-verified`; every parameter cites a source (REG-013).
+- Profiles are `RegistryProfile` files with sources marked `read` or `to-be-verified`; every parameter cites a source (REG-013).
 - Profiles have their own SemVer; terms and deadlines carry effective dates; a filing uses the value in force on its effective date (REG-014).
 - No law in the core or the pack: never hard-code a term, deadline, visibility, opposability, retention period or search mode (REG-015).
 - Follow `core` defaults (`restricted`, not opposable, `seal-log`); refuse to complete a filing when a needed parameter is missing, never assume one (REG-016).
@@ -34,7 +34,7 @@ Other specs own the party (DMO), representation and authorization (IAM), data ty
 ## Filings
 
 - Every state change comes from exactly one completed filing, staff, migration, correction, order and destruction included (REG-020).
-- Filings are `Filing` records; type from the pack catalog; category `change`, `correction` or `destruction` (REG-021).
+- Filings are `Filing` records; type from the pack catalog; category `change`, `correction`, `destruction` or `holder-declaration` (REG-021).
 - Never change a filing's content; until a final status the register sets only the three statuses, `completedAt`, `updatedAt`, `sequence`, `previousCommitment`, `changes`, `deadlineStatus` and `decisionIds`; after it, nothing, except destroying content and salt under REG-093 (REG-022).
 - Three instants: `submittedAt`, `effectiveAt`, `completedAt`; future-effective changes nothing before `effectiveAt`; `effectiveAt` before `submittedAt` only for types the catalog marks retroactive (REG-023).
 - Three separate statuses: payment and review from pack lists; processing `received`, `in-progress`, `completed`, `rejected`, `withdrawn`; only `completed` changes state (REG-024).
@@ -48,6 +48,7 @@ Other specs own the party (DMO), representation and authorization (IAM), data ty
 - A verifier checks contiguity, links, recomputed commitments, tombstones and log inclusion; that the series' leaves map one-to-one onto chain entries and tombstones, indexes rise with sequence, the chain head is the last leaf of the newest checkpoint, and each checkpoint extends the last (LOG-061, OBS-115); it reports each result apart (REG-032).
 - Deadlines are dated profile data counted from the date that `countFrom` names (effective date by default); record `deadlineStatus`; never reject a late filing unless the profile cites a provision that bars it (REG-033).
 - A filing that takes effect before a version that an already completed filing opened for the same entity restates that version in full in `changes.restates`; replay uses it from then on (REG-034).
+- A holder declaration, such as works started or works completed, names its entitlement in `declaredFor`, comes from a party that the entitlement names under `own-behalf` or `representation`, takes effect at the declared instant, changes no row, and no lifecycle transition names its type (REG-035).
 
 ## Derived state
 
