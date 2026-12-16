@@ -33,7 +33,7 @@ Each filing type MUST belong to one of four categories, which tell the replay ho
 * `change` opens and ends rows of derived state.
 * `correction` replaces an earlier filing, under REG-027.
 * `destruction` destroys the content of earlier filings, under REG-093, and changes no row.
-* `holder-declaration` records a fact that a party of an entitlement declares about it, under REG-035, and changes no row.
+* `holder-declaration`, the holder declaration, records a fact that a party of an entitlement declares, under REG-035, and changes no row.
 
 The catalog of the pleasure craft pack has eight types.
 Issue, transfer, renewal, change of particulars and cancellation are of the `change` category.

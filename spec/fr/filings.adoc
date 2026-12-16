@@ -34,7 +34,7 @@ Chaque type de déclaration DOIT appartenir à l’une de quatre catégories, qu
 * `change` ouvre et ferme des lignes de l’état dérivé.
 * `correction` remplace une déclaration antérieure, selon REG-027.
 * `destruction` détruit le contenu de déclarations antérieures, selon REG-093, et ne change aucune ligne.
-* `holder-declaration` consigne un fait qu’une partie d’un droit déclare à son sujet, selon REG-035, et ne change aucune ligne.
+* `holder-declaration`, la déclaration du titulaire, consigne un fait qu’une partie d’un droit déclare, selon REG-035, et ne change aucune ligne.
 
 Le catalogue du module des embarcations de plaisance compte huit types.
 La délivrance, le transfert, le renouvellement, le changement de renseignements et l’annulation sont de la catégorie `change`.
@@ -232,11 +232,11 @@ Son instant d’effet DOIT être l’instant que la partie déclare, selon REG-0
 Elle NE DOIT PAS ouvrir, fermer ni réénoncer de ligne, et une transition NE DOIT PAS nommer son type.
 Un module de domaine PEUT déclarer de tels types, chacun avec un code qui nomme le fait déclaré.
 
-Une déclaration énonce un fait et n’accorde rien.
+Une déclaration du titulaire énonce un fait et n’accorde rien.
 Une autre règle peut la lire, comme un décompte qui court à partir du début des travaux déclaré.
 La spécification sur les permis déclare ainsi le début et l’achèvement des travaux.
 Le contrôle refuse une déclaration du titulaire sans `declaredFor` ou avec des changements.
-Il refuse aussi une déclaration qui vient d’une partie que le droit ne nomme pas.
+Il refuse aussi celle qui vient d’une partie que le droit ne nomme pas.
 Le dossier `examples/holder-declaration/` montre une déclaration de début des travaux sur un permis de construire fictif.
 
 == Références

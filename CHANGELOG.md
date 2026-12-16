@@ -16,8 +16,7 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - The model no longer defines its own `JurisdictionCode`, `OpaqueId`, `SemanticVersion`, `Sha256Digest`, `Verification`, `VisibilityClass`, `Any`, `ProfileSource` and `LegalSource`, and uses the shared definitions of the data types model instead (DAT-090 to DAT-098). The patterns and the codes are the same. REG-070 still defines the visibility classes.
 - `ProfileSource.url` is now optional, as in the shared definition (DAT-097): a profile source without an address, which the model refused, is now accepted. No rule of this specification requires the address, and every source of the profiles of this release keeps one.
 - `LegalSource` gains the optional `otherLanguageUris` of the shared definition (DAT-098). Every record that was valid stays valid.
-- REG-021 has four filing categories instead of three: the new `holder-declaration` category comes with REG-035.
-- REG-080 points, as information only, to the open data page of the integrations specification (INT-093), which shows how to publish the public view of a register as an open dataset.
+- REG-080 points, as information only, to the open data page of the integrations specification (INT-092, INT-094), which shows how to publish the public view of a register as an open dataset.
 - The `examples` job of the continuous integration installs its tools with the action `setup-example-tools` of `fpsot-org/GitHub-Actions`, and `examples/test-examples.sh` validates the profiles, the pack and the example files against the LinkML model. With `FPSOT_EXAMPLE_TOOLS=required`, which that action sets, a missing LinkML, rdflib or pyshacl fails the run instead of skipping a step.
 - The model is version 0.2.0.
 

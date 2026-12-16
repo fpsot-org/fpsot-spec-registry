@@ -20,7 +20,7 @@ Un mode que la loi ouvre à une date DOIT donner cette date, selon REG-014.
 Un registre NE DOIT PAS offrir une recherche que son profil ne déclare pas.
 
 La spécification de {abbr-fpsot-first} sur les intégrations montre comment publier la vue publique d’un registre comme jeu de données ouvertes.
-INT-093 fixe cette correspondance sur sa link:https://fpsot.org/fr/integrations/open-data/[page sur les données ouvertes].
+INT-092 et INT-094 fixent cette correspondance sur sa link:https://fpsot.org/fr/integrations/open-data/[page sur les données ouvertes].
 Cette page est informative ici et n’ajoute aucune obligation à cette règle.
 
 [[REG-081]]
