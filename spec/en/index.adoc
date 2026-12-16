@@ -207,6 +207,6 @@ They cite these versions.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Takes the shared definitions of the models from the data types specification, and adds REG-035 to the `pack` class.
+|0.2.0 |2026-12-16 |Takes the shared definitions of the models from the data types specification, and adds REG-035 to the `pack` class.
 |0.1.0 |2026-11-18 |First version.
 |===

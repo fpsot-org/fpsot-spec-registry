@@ -244,6 +244,6 @@ The folder `examples/holder-declaration/` shows a works-started declaration on a
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Adds the holder declaration category (REG-021, REG-035).
+|0.2.0 |2026-12-16 |Adds the holder declaration category (REG-021, REG-035).
 |0.1.0 |2026-11-18 |First version.
 |===

@@ -139,6 +139,6 @@ A silent default would turn a gap in a profile into a legal choice that nobody m
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Renames the profile class `RegistryProfile` (REG-013).
+|0.2.0 |2026-12-16 |Renames the profile class `RegistryProfile` (REG-013).
 |0.1.0 |2026-11-18 |First version.
 |===

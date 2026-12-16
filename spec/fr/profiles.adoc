@@ -142,6 +142,6 @@ Une valeur par défaut silencieuse ferait d’une lacune du profil un choix juri
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Renomme la classe des profils `RegistryProfile` (REG-013).
+|0.2.0 |2026-12-16 |Renomme la classe des profils `RegistryProfile` (REG-013).
 |0.1.0 |2026-11-18 |Première version.
 |===

@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Changed (breaking)
 
 - The classes `Profile` and `ProfileDefaults` of `model/registry.yaml` are now `RegistryProfile` and `RegistryProfileDefaults`, so that they no longer clash with the profile classes of other FPSOT models. A tool or a model that names the old classes must use the new names; the profile files themselves do not change (REG-013).
@@ -51,5 +53,6 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - The formats of the Canadian pleasure craft license number and hull serial number were not read, so the pack declares no format.
 - The business and road vehicle packs of the `ca-qc` profile are planned, not published.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-registry/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-registry/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fpsot-org/fpsot-spec-registry/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-registry/releases/tag/v0.1.0

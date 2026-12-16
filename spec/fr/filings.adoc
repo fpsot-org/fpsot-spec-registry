@@ -251,6 +251,6 @@ Le dossier `examples/holder-declaration/` montre une déclaration de début des 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Ajoute la catégorie des déclarations du titulaire (REG-021, REG-035).
+|0.2.0 |2026-12-16 |Ajoute la catégorie des déclarations du titulaire (REG-021, REG-035).
 |0.1.0 |2026-11-18 |Première version.
 |===

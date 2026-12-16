@@ -108,6 +108,6 @@ BODS sépare les énoncés des enregistrements, comme on sépare ici les déclar
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Renvoie à la description d’un jeu de données ouvertes, dans la spécification sur les intégrations (REG-080).
+|0.2.0 |2026-12-16 |Renvoie à la description d’un jeu de données ouvertes, dans la spécification sur les intégrations (REG-080).
 |0.1.0 |2026-11-18 |Première version.
 |===
