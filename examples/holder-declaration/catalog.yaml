@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Part of the filing type catalog of a synthetic building permit pack, in the form of the class
+# FilingTypeDeclaration of model/registry.yaml (REG-021, REG-035). The permits specification
+# declares its own catalog; this one only shows a holder declaration beside a change.
+filingTypes:
+  - code: issue
+    category: change
+    title: {en: Issue of a permit, fr: Délivrance d’un permis}
+    mayOpen: [entitlement]
+    retroactive: false
+  - code: works-started
+    category: holder-declaration
+    title: {en: Works started, fr: Début des travaux}
+    retroactive: true
+  - code: works-completed
+    category: holder-declaration
+    title: {en: Works completed, fr: Achèvement des travaux}
+    retroactive: true
+transitions: []

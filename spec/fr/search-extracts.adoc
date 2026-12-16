@@ -19,6 +19,10 @@ Chaque mode DOIT donner ses clés, sa règle de correspondance et les vues qui p
 Un mode que la loi ouvre à une date DOIT donner cette date, selon REG-014.
 Un registre NE DOIT PAS offrir une recherche que son profil ne déclare pas.
 
+La spécification de {abbr-fpsot-first} sur les intégrations montre comment publier la vue publique d’un registre comme jeu de données ouvertes.
+INT-092 et INT-094 fixent cette correspondance sur sa link:https://fpsot.org/fr/integrations/open-data/[page sur les données ouvertes].
+Cette page est informative ici et n’ajoute aucune obligation à cette règle.
+
 [[REG-081]]
 *REG-081.* La règle de correspondance d’un mode DOIT être `exact`, `normalized` ou `similar`.
 Un mode `normalized` DOIT comparer les clés selon les étapes de normalisation du schéma, selon REG-051.
@@ -104,5 +108,6 @@ BODS sépare les énoncés des enregistrements, comme on sépare ici les déclar
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |Renvoie à la description d’un jeu de données ouvertes, dans la spécification sur les intégrations (REG-080).
 |0.1.0 |2026-11-18 |Première version.
 |===

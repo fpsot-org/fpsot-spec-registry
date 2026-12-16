@@ -64,7 +64,7 @@ Un régime exprimé en données permet à un seul moteur de servir les trois.
 == Fichiers de profil
 
 [[REG-013]]
-*REG-013.* Chaque profil DOIT être un fichier de la classe `Profile` de `model/registry.yaml`, dans le dossier `profiles/`.
+*REG-013.* Chaque profil DOIT être un fichier de la classe `RegistryProfile` de `model/registry.yaml`, dans le dossier `profiles/`.
 Chaque profil DOIT énumérer ses sources.
 Pour chaque source, il DOIT indiquer si la recherche l’a lue, ou la marquer `to-be-verified`.
 Chaque paramètre d’un profil DOIT citer l’une de ces sources.
@@ -142,5 +142,6 @@ Une valeur par défaut silencieuse ferait d’une lacune du profil un choix juri
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |Renomme la classe des profils `RegistryProfile` (REG-013).
 |0.1.0 |2026-11-18 |Première version.
 |===

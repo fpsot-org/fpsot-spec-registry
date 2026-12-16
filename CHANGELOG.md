@@ -6,6 +6,31 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
+### Changed (breaking)
+
+- The classes `Profile` and `ProfileDefaults` of `model/registry.yaml` are now `RegistryProfile` and `RegistryProfileDefaults`, so that they no longer clash with the profile classes of other FPSOT models. A tool or a model that names the old classes must use the new names; the profile files themselves do not change (REG-013).
+
+### Changed
+
+- The model imports release v0.2.0 of the data types model and release v0.1.2 of the party model; their copies replace the files in `model/imports/` unchanged.
+- The model no longer defines its own `JurisdictionCode`, `OpaqueId`, `SemanticVersion`, `Sha256Digest`, `Verification`, `VisibilityClass`, `Any`, `ProfileSource` and `LegalSource`, and uses the shared definitions of the data types model instead (DAT-090 to DAT-098). The patterns and the codes are the same. REG-070 still defines the visibility classes.
+- `ProfileSource.url` is now optional, as in the shared definition (DAT-097): a profile source without an address, which the model refused, is now accepted. No rule of this specification requires the address, and every source of the profiles of this release keeps one.
+- `LegalSource` gains the optional `otherLanguageUris` of the shared definition (DAT-098). Every record that was valid stays valid.
+- REG-080 points, as information only, to the open data page of the integrations specification (INT-092, INT-094), which shows how to publish the public view of a register as an open dataset.
+- The `examples` job of the continuous integration installs its tools with the action `setup-example-tools` of `fpsot-org/GitHub-Actions`, and `examples/test-examples.sh` validates the profiles, the pack and the example files against the LinkML model. With `FPSOT_EXAMPLE_TOOLS=required`, which that action sets, a missing LinkML, rdflib or pyshacl fails the run instead of skipping a step.
+- The model is version 0.2.0.
+
+### Added
+
+- REG-035, holder declarations: a filing of the `holder-declaration` category records a fact that a party of an entitlement declares about it, such as works started or works completed. It names the entitlement in the new slot `Filing.declaredFor`, comes from a party that the entitlement names under `own-behalf` or `representation`, takes effect at the declared instant, opens, ends and restates no row, and no lifecycle transition names its type. The event schema `org.fpsot.registry.filing.recorded` accepts the new category.
+- The example `examples/holder-declaration/` of a works-started declaration on a synthetic building permit, its checks in `examples/check-examples.py`, and seven test cases: a declaration without its entitlement, with changes, from a party that the entitlement does not name, under a statutory power, named by a lifecycle transition, a declaration type that may end a row, and `declaredFor` on a change filing.
+
+### Fixed
+
+- The French retention page links Justice Laws through its canonical host, like the English page, so the link checker skips it as it does the others.
+
 ## [0.1.0] - 2026-11-18
 
 ### Added
@@ -32,5 +57,6 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - The formats of the Canadian pleasure craft license number and hull serial number were not read, so the pack declares no format.
 - The business and road vehicle packs of the `ca-qc` profile are planned, not published.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-registry/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-registry/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fpsot-org/fpsot-spec-registry/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-registry/releases/tag/v0.1.0
