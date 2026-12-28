@@ -6,6 +6,13 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+### Fixed
+
+- The history page now says that `examples/pleasure-craft/snapshots.json` holds seven snapshots, not six (REG-040).
+- A note under REG-102 says that `examples/check-examples.py` checks fewer events than the rule asks for. It refuses the `destroyed` rows of a destruction and the events of destroyed filings. A checker that accepts them is to confirm in the next minor.
+- A note under REG-024 says that the allowed transitions of the payment and review statuses are not stated. Listing them in the domain pack is to confirm in the next minor.
+- No rule changes.
+
 ## [0.2.0] - 2026-12-16
 
 ### Changed (breaking)

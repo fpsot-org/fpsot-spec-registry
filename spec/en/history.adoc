@@ -23,7 +23,7 @@ The changes of a correction take the sequence of the filing that it corrects, no
 Once a filing restates a version under REG-034, the replay MUST use the restated version for each later record time.
 A filing that has no `completed` status MUST NOT change the replay.
 
-The fixture `examples/pleasure-craft/snapshots.json` holds six snapshots, and `examples/check-examples.py` rebuilds each one from the filings.
+The fixture `examples/pleasure-craft/snapshots.json` holds seven snapshots, and `examples/check-examples.py` rebuilds each one from the filings.
 A register that passes this test can rebuild itself after any failure of its stores.
 
 == History rows
@@ -116,4 +116,5 @@ A migration filing brings each legacy license in with its end date, and the lice
 |===
 |Version |Date |Change
 |0.1.0 |2026-11-18 |First version.
+|0.2.1 |Unreleased |The fixture of REG-040 holds seven snapshots, not six.
 |===

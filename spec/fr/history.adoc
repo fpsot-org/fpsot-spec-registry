@@ -23,7 +23,7 @@ Les changements d’une correction prennent le numéro d’ordre de la déclarat
 Une fois qu’une déclaration réénonce une version selon REG-034, le rejeu DOIT employer la version réénoncée.
 Une déclaration qui n’a pas le statut `completed` NE DOIT PAS changer le rejeu.
 
-Le jeu d’essai `examples/pleasure-craft/snapshots.json` contient six instantanés.
+Le jeu d’essai `examples/pleasure-craft/snapshots.json` contient sept instantanés.
 Le script `examples/check-examples.py` reconstruit chacun d’eux à partir des déclarations.
 Un registre qui réussit cet essai peut se reconstruire après toute panne de ses entrepôts.
 
@@ -121,4 +121,5 @@ Le permis expire ensuite sans aucune déclaration.
 |===
 |Version |Date |Changement
 |0.1.0 |2026-11-18 |Première version.
+|0.2.1 |Non publiée |Le jeu d’essai de REG-040 contient sept instantanés, et non six.
 |===

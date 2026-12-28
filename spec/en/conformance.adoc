@@ -37,6 +37,16 @@ Their schemas are in `registry/events/`, under API-103.
 The second event names each row that the filing opened, ended or left destroyed.
 A consumer can then refresh its own copy without reading the filing.
 
+[NOTE]
+====
+This note is informative.
+`examples/check-examples.py` checks fewer events than this rule asks for.
+It compares the rows of a `state.changed` event with the opened and ended rows only, so it refuses `destroyed` rows.
+It also refuses an event that names a filing whose content a destruction removed.
+The registry reference assembly checks these events in its own integration tests instead.
+To confirm in the next minor: the checker accepts `destroyed` rows and the events of destroyed filings.
+====
+
 [[REG-103]]
 *REG-103.* An event of a register MUST NOT hold a party id, a name or an address.
 It MUST NOT hold an amount or the value of an identifier either.
@@ -107,4 +117,5 @@ Both engines give the same state from the same filings.
 |===
 |Version |Date |Change
 |0.1.0 |2026-11-18 |First version.
+|0.2.1 |Unreleased |A note under REG-102 names the events that `examples/check-examples.py` does not check.
 |===
