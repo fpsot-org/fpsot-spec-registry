@@ -38,6 +38,16 @@ Leurs schémas se trouvent dans `registry/events/`, selon API-103.
 Le second événement nomme chaque ligne que la déclaration a ouverte, fermée ou laissée détruite.
 Un consommateur peut alors mettre à jour sa propre copie sans lire la déclaration.
 
+[NOTE]
+====
+Cette note est informative.
+`examples/check-examples.py` vérifie moins d’événements que cette règle n’en demande.
+Il compare les lignes d’un événement `state.changed` aux seules lignes ouvertes et fermées, donc il refuse les lignes `destroyed`.
+Il refuse aussi un événement qui nomme une déclaration dont une destruction a retiré le contenu.
+L’assemblage de référence du registre vérifie plutôt ces événements dans ses propres essais d’intégration.
+À confirmer dans la prochaine version mineure : le vérificateur accepte les lignes `destroyed` et les événements des déclarations détruites.
+====
+
 [[REG-103]]
 *REG-103.* Un événement d’un registre NE DOIT PAS contenir un identifiant de partie, un nom ou une adresse.
 Il NE DOIT PAS non plus contenir un montant ou la valeur d’un identifiant.
@@ -108,4 +118,5 @@ Les deux moteurs donnent le même état à partir des mêmes déclarations.
 |===
 |Version |Date |Changement
 |0.1.0 |2026-11-18 |Première version.
+|0.2.1 |2026-12-30 |Une note sous REG-102 nomme les événements que `examples/check-examples.py` ne vérifie pas.
 |===

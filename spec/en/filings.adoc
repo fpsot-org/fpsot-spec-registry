@@ -85,6 +85,13 @@ A payment or a review status MUST NOT stand in for a processing status.
 A paid filing can still fail review, and an exempt filing still needs processing.
 One status for all three would hide which step holds a filing back.
 
+[NOTE]
+====
+This note is informative.
+This rule does not state which transitions the payment and review statuses allow.
+To confirm in the next minor: the domain pack lists the allowed transitions of both statuses.
+====
+
 == Who filed, for whom and under what authority
 
 [[REG-025]]
@@ -246,4 +253,5 @@ The folder `examples/holder-declaration/` shows a works-started declaration on a
 |Version |Date |Change
 |0.2.0 |2026-12-16 |Adds the holder declaration category (REG-021, REG-035).
 |0.1.0 |2026-11-18 |First version.
+|0.2.1 |2026-12-30 |A note under REG-024 says that the transitions of the payment and review statuses are not stated.
 |===

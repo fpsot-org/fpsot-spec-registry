@@ -88,6 +88,13 @@ Un statut du paiement ou de l’examen NE DOIT PAS tenir lieu de statut du trait
 Une déclaration payée peut encore échouer à l’examen, et une déclaration exemptée doit quand même être traitée.
 Un seul statut pour les trois cacherait l’étape qui retient une déclaration.
 
+[NOTE]
+====
+Cette note est informative.
+Cette règle ne précise pas les transitions que permettent les statuts du paiement et de l’examen.
+À confirmer dans la prochaine version mineure : le paquet du domaine énumère les transitions permises des deux statuts.
+====
+
 == Qui a déclaré, pour qui et en vertu de quel pouvoir
 
 [[REG-025]]
@@ -253,4 +260,5 @@ Le dossier `examples/holder-declaration/` montre une déclaration de début des 
 |Version |Date |Changement
 |0.2.0 |2026-12-16 |Ajoute la catégorie des déclarations du titulaire (REG-021, REG-035).
 |0.1.0 |2026-11-18 |Première version.
+|0.2.1 |2026-12-30 |Une note sous REG-024 précise que les transitions des statuts du paiement et de l’examen ne sont pas énoncées.
 |===
