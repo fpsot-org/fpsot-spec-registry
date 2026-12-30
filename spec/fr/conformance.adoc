@@ -118,5 +118,5 @@ Les deux moteurs donnent le même état à partir des mêmes déclarations.
 |===
 |Version |Date |Changement
 |0.1.0 |2026-11-18 |Première version.
-|0.2.1 |Non publiée |Une note sous REG-102 nomme les événements que `examples/check-examples.py` ne vérifie pas.
+|0.2.1 |2026-12-30 |Une note sous REG-102 nomme les événements que `examples/check-examples.py` ne vérifie pas.
 |===

@@ -121,5 +121,5 @@ Le permis expire ensuite sans aucune déclaration.
 |===
 |Version |Date |Changement
 |0.1.0 |2026-11-18 |Première version.
-|0.2.1 |Non publiée |Le jeu d’essai de REG-040 contient sept instantanés, et non six.
+|0.2.1 |2026-12-30 |Le jeu d’essai de REG-040 contient sept instantanés, et non six.
 |===

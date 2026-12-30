@@ -117,5 +117,5 @@ Both engines give the same state from the same filings.
 |===
 |Version |Date |Change
 |0.1.0 |2026-11-18 |First version.
-|0.2.1 |Unreleased |A note under REG-102 names the events that `examples/check-examples.py` does not check.
+|0.2.1 |2026-12-30 |A note under REG-102 names the events that `examples/check-examples.py` does not check.
 |===

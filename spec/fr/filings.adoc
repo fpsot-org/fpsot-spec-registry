@@ -260,5 +260,5 @@ Le dossier `examples/holder-declaration/` montre une déclaration de début des 
 |Version |Date |Changement
 |0.2.0 |2026-12-16 |Ajoute la catégorie des déclarations du titulaire (REG-021, REG-035).
 |0.1.0 |2026-11-18 |Première version.
-|0.2.1 |Non publiée |Une note sous REG-024 précise que les transitions des statuts du paiement et de l’examen ne sont pas énoncées.
+|0.2.1 |2026-12-30 |Une note sous REG-024 précise que les transitions des statuts du paiement et de l’examen ne sont pas énoncées.
 |===

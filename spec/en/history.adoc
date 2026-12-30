@@ -116,5 +116,5 @@ A migration filing brings each legacy license in with its end date, and the lice
 |===
 |Version |Date |Change
 |0.1.0 |2026-11-18 |First version.
-|0.2.1 |Unreleased |The fixture of REG-040 holds seven snapshots, not six.
+|0.2.1 |2026-12-30 |The fixture of REG-040 holds seven snapshots, not six.
 |===
